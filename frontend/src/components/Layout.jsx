@@ -16,6 +16,8 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { system } from '../api/endpoints'
+import ChatWidget from './ChatWidget'
+import { ChatProvider } from '../context/ChatContext'
 
 const NAV_ITEMS = [
   { to: '/detect', label: 'Detect', icon: ScanLine, public: true },
@@ -45,6 +47,7 @@ export default function Layout() {
   const initial = user?.full_name?.trim()?.[0]?.toUpperCase() || 'U'
 
   return (
+    <ChatProvider>
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md no-print">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -216,6 +219,8 @@ export default function Layout() {
           </div>
         </div>
       </footer>
+      <ChatWidget />
     </div>
+    </ChatProvider>
   )
 }

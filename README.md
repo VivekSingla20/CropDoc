@@ -156,6 +156,24 @@ visits, statistics about the model itself, or the farmer's own field data.
 | **Community outbreak early warning** | Outbreaks page and every Detect result | Confident, geotagged diagnoses from all farmers are clustered (5 km). Two or more farms reporting the same disease form an outbreak on the map; "Check my farm" scores nearby pressure (distance, recency, severity) blended with the local weather risk. Every located diagnosis also shows whether other farms within 25 km reported the same disease in the last 14 days, with a one-tap **Warn neighbours on WhatsApp** message. Positions are rounded to ~2 km and a farmer's own scans never count in their own alerts. |
 | **Spray calculator** | Below every treatment plan | Grams/ml per knapsack tank and for the whole field (acre, hectare or kanal), the spray calendar, total cost, an "is it worth spraying?" benefit-cost verdict, and a harvest-safety lock that swaps or drops any round that would break a product's pre-harvest interval. **Add to my calendar** downloads every round (with the mix per tank) and a rescan reminder as an `.ics` file. |
 
+### Chatbot (English / Hindi / Punjabi)
+
+A floating **CropDoc Assistant** appears on the Detect result, saved scan, Disease Library, Fields, Outbreaks,
+Weather and Dashboard pages (not on sign-in, profile or the history list). It answers in the language chosen in
+the chat header (EN / हिं / ਪੰ), understands Hinglish crop names (*tamatar*, *makka*), and has voice input and
+read-aloud where the browser supports it.
+
+- **Grounded, not free-form.** It only uses `treatments.json` plus the signed-in farmer's own scan or field, so
+  doses and waiting periods come from the knowledge base. It will not give treatment for a photo the trust layer
+  marked *not recognised* or *uncertain*, and never diagnoses from symptoms typed in words.
+- **Works without a key.** With no `ANTHROPIC_API_KEY` it answers straight from the knowledge base
+  (headings are translated; product names and advice text stay in English). Set the key in `backend/.env` to get
+  natural answers fully in Hindi or Punjabi (`CHAT_MODEL` defaults to `claude-haiku-5-5`). If the API is down it
+  falls back to knowledge-base mode automatically.
+- API: `POST /api/chat`, `GET /api/chat/status`. Rate-limited per user/IP (`CHAT_RATE_LIMIT_PER_MINUTE`).
+- Code: `backend/app/services/chat.py`, `backend/app/routers/chat.py`, `frontend/src/components/ChatWidget.jsx`,
+  tests in `backend/tests/test_chat.py`.
+
 ### Calibrate the model (once per trained model)
 
 ```powershell

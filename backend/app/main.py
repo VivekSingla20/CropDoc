@@ -26,7 +26,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .core.config import settings
 from .db.mongo import database
-from .routers import auth, dashboard, health, learning, outbreaks, plots, predict, spray, treatments, weather
+from .routers import auth, chat, dashboard, health, learning, outbreaks, plots, predict, spray, treatments, weather
 from .routers.history import feedback_router, router as history_router
 from .services.inference import model_manager
 from .services.knowledge import get_knowledge_base
@@ -147,6 +147,7 @@ app.include_router(plots.assign_router, prefix=prefix)
 app.include_router(outbreaks.router, prefix=prefix)
 app.include_router(spray.router, prefix=prefix)
 app.include_router(learning.router, prefix=prefix)
+app.include_router(chat.router, prefix=prefix)
 
 
 @app.get(prefix, tags=["system"], summary="API index")
@@ -172,6 +173,7 @@ async def api_index() -> dict:
             "outbreak_alerts": f"GET {prefix}/outbreaks/alerts",
             "spray_plan": f"POST {prefix}/spray/plan",
             "review_queue": f"GET {prefix}/learning/review-queue",
+            "chatbot": f"POST {prefix}/chat",
             "register": f"POST {prefix}/auth/register",
             "login": f"POST {prefix}/auth/login",
         },

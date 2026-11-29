@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Droplets, Microscope, Thermometer, TrendingDown, Wind } from 'lucide-react'
 import { treatments as treatmentsApi } from '../api/endpoints'
+import { useChatPage } from '../context/ChatContext'
 import { readableError } from '../api/client'
 import TreatmentPlan from '../components/TreatmentPlan'
 import { ErrorBlock, LoadingBlock, Pill, Toggle } from '../components/ui'
@@ -10,6 +11,7 @@ import { PATHOGEN_LABELS, PATHOGEN_STYLES, SEVERITY_LEVELS, severityStyle } from
 
 export default function TreatmentDetail() {
   const { className } = useParams()
+  useChatPage({ class_name: className })
   const [searchParams] = useSearchParams()
   const [entry, setEntry] = useState(null)
   const [plan, setPlan] = useState(null)

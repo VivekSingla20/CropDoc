@@ -18,6 +18,7 @@ import TreatmentPlan from '../components/TreatmentPlan'
 import SpreadRiskPanel from '../components/SpreadRiskPanel'
 import FeedbackPanel from '../components/FeedbackPanel'
 import TrustPanel from '../components/TrustPanel'
+import { useChatPage } from '../context/ChatContext'
 import SprayCalculator from '../components/SprayCalculator'
 import NearbyOutbreak from '../components/NearbyOutbreak'
 import ModelInfoCard from '../components/ModelInfoCard'
@@ -55,6 +56,19 @@ export default function Detect() {
   const [resultOrganic, setResultOrganic] = useState(false)
   // Where the shown result was taken (GPS); a typed place is resolved by the server instead.
   const [resultPosition, setResultPosition] = useState(null)
+  // Tell the chatbot which diagnosis is on screen (an unrecognised photo gets no disease context).
+  useChatPage(
+    result && result.trust?.verdict !== 'unknown'
+      ? {
+          scan_id: result.saved ? result.id : undefined,
+          class_name: result.class_name,
+          severity_level: result.severity?.level,
+          trust_verdict: result.trust?.verdict,
+        }
+      : result
+        ? { scan_id: result.saved ? result.id : undefined, trust_verdict: 'unknown' }
+        : null,
+  )
   const [analysing, setAnalysing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState(null)

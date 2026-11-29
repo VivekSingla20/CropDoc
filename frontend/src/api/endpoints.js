@@ -155,6 +155,13 @@ export const learning = {
   summary: () => client.get('/learning/summary').then((r) => r.data),
 }
 
+// ---------------------------------------------------------------- chatbot
+export const chat = {
+  status: () => client.get('/chat/status').then((r) => r.data),
+  /** payload: { message, language, history, scan_id, plot_id, class_name, severity_level, page } */
+  send: (payload) => client.post('/chat', payload, { timeout: 45000 }).then((r) => r.data),
+}
+
 // ---------------------------------------------------------------- dashboard
 export const dashboard = {
   // The offset lets the server count scans per *local* day (IST is +330 minutes).
@@ -195,4 +202,5 @@ export default {
   outbreaks,
   spray,
   learning,
+  chat,
 }

@@ -88,6 +88,20 @@ class Settings(BaseSettings):
     enable_detector: bool = False
     detector_weights: str = "yolo11n.pt"
 
+    # -- chatbot -----------------------------------------------------------------------
+    #: Without an API key the chatbot still works in "knowledge base" mode: it answers
+    #: straight from treatments.json (no language model involved).
+    chat_enabled: bool = True
+    anthropic_api_key: str = ""
+    anthropic_base_url: str = "https://api.anthropic.com"
+    chat_model: str = "claude-haiku-5-5"
+    chat_max_tokens: int = 700
+    chat_timeout_seconds: float = 30.0
+    chat_max_history: int = 10
+    chat_max_message_chars: int = 1000
+    #: Requests per minute per user (or per IP for guests); protects the API key.
+    chat_rate_limit_per_minute: int = 20
+
     # -- uploads -----------------------------------------------------------------------
     upload_dir: str = str(BACKEND_DIR / "uploads")
     max_upload_mb: int = 10
@@ -139,6 +153,10 @@ class Settings(BaseSettings):
     @property
     def max_upload_bytes(self) -> int:
         return self.max_upload_mb * 1024 * 1024
+
+    @property
+    def chat_llm_enabled(self) -> bool:
+        return bool(self.anthropic_api_key.strip())
 
     @property
     def weather_enabled(self) -> bool:
