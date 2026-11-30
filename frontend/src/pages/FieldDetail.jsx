@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useChatPage } from '../context/ChatContext'
 import {
   CartesianGrid,
   Line,
@@ -41,6 +42,7 @@ export default function FieldDetail() {
   const toast = useToast()
 
   const [field, setField] = useState(null)
+  useChatPage(field ? { plot_id: id } : null)
   const [error, setError] = useState(null)
   const [notFound, setNotFound] = useState(false)
   const [products, setProducts] = useState([])

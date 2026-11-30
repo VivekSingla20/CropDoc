@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useChatPage } from '../context/ChatContext'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -38,6 +39,7 @@ export default function ScanDetail() {
   const [fields, setFields] = useState([])
   const [filing, setFiling] = useState(false)
   const { hash } = useLocation()
+  useChatPage(scan ? { scan_id: scan.id, class_name: scan.class_name, severity_level: scan.severity_level } : null)
 
   // "Confirm" links from the dashboard jump straight to the feedback question once it renders.
   useEffect(() => {
