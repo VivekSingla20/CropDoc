@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from .core.config import settings
 from .db.mongo import database
 from .routers import auth, dashboard, health, learning, outbreaks, plots, predict, spray, treatments, weather
+from .routes.farmer_prediction import router as farmer_prediction_router
 from .routers.history import feedback_router, router as history_router
 from .services.inference import model_manager
 from .services.knowledge import get_knowledge_base
@@ -147,6 +148,7 @@ app.include_router(plots.assign_router, prefix=prefix)
 app.include_router(outbreaks.router, prefix=prefix)
 app.include_router(spray.router, prefix=prefix)
 app.include_router(learning.router, prefix=prefix)
+app.include_router(farmer_prediction_router, prefix=prefix)
 
 
 @app.get(prefix, tags=["system"], summary="API index")
